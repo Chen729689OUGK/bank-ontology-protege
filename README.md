@@ -1,130 +1,84 @@
-Bank Ontology – Semantic Web Project
+# Bank Ontology — Semantic Web Project
 
-A banking domain ontology developed using Protégé and OWL 2, designed to represent banking entities, their relationships, business rules, and constraints through formal knowledge representation.
+A banking-domain ontology developed with **Protégé and OWL 2**. It models
+customers, financial products, accounts, loans, cards, transactions, and
+branches, together with the relationships and constraints that describe them.
 
-Project Overview
+## Technologies
 
-This project consists of designing and implementing a Bank Ontology to model the banking domain using Semantic Web technologies.
+- **Protégé** — ontology editing and visualization
+- **OWL 2** — ontology representation
+- **RDF/XML** — serialization format
+- **HermiT** — Description Logic reasoning
+- **DL Query** — querying inferred knowledge
 
-The ontology represents customers, banks, accounts, financial products, loans, transactions, branches, and other related entities. It also defines logical constraints and business rules that allow an automated reasoner to infer new knowledge and detect inconsistencies.
+## Ontology overview
 
-Technologies Used
+The ontology contains 71 classes, 22 object properties, 7 datatype properties,
+and 26 named individuals.
 
-* Protégé – Ontology development and visualization.
-* OWL 2 – Ontology representation language.
-* RDF/XML – Ontology serialization format.
-* HermiT – Description Logic reasoner.
-* SPARQL / DL Query concepts – Ontology querying and knowledge retrieval.
+| Domain | Main classes |
+| --- | --- |
+| Banking institutions | `Bank`, `Branch` |
+| People and organizations | `Person`, `Organisation`, `Party` |
+| Financial products | `FinancialProduct`, `BankingPackage` |
+| Accounts | `Account`, `CurrentAccount`, `SavingsAccount` |
+| Loans | `Loan`, `Mortgage`, `CarLoan`, `PersonalLoan` |
+| Cards | `Card`, `DebitCard`, `CreditCard` |
+| Transactions | `Transaction`, `Transfer`, `Deposit`, `Withdrawal` |
+| Other entities | `Asset`, `Currency`, `RiskLevel` |
 
-Ontology Architecture
+## Key features
 
-The ontology is organized around several main concepts:
+- Class hierarchies and disjoint classes
+- Object-property domains, ranges, inverses, functionality, and chains
+- Datatype properties for account numbers, age, balance, amount, credit limit,
+  interest rate, and term
+- Existential, universal, cardinality, and data-value restrictions
+- Equivalent classes and closure-style constraints
+- HermiT-based classification and consistency checking
+- Named individuals for banks, customers, accounts, currencies, loans, and
+  transactions
 
-Domain	Main Classes
-Banking institutions	Bank, Branch
-People and organizations	Person, Organisation, Party
-Financial products	FinancialProduct, BankingPackage
-Accounts	Account, CurrentAccount, SavingsAccount
-Loans	Loan, Mortgage, CarLoan, PersonalLoan
-Cards	Card, DebitCard, CreditCard
-Transactions	Transaction, Transfer, Deposit, Withdrawal
-Other entities	Asset, Currency, RiskLevel
+## Example reasoning scenarios
 
-Key Features
+- Identify premium customers from account balances
+- Classify customers by risk level
+- Infer secured and unsecured loans
+- Detect inconsistencies caused by functional properties
+- Explore the OWL Open World Assumption and the absence of a Unique Name
+  Assumption
+- Validate business constraints involving customers and loans
 
-1. Class Hierarchy
+## Project structure
 
-* Definition of banking concepts and their subclasses.
-* Organization of the ontology through inheritance.
-* Disjoint class definitions to prevent incompatible classifications.
-
-2. Object Properties
-
-* Relationships between customers, accounts, banks, loans, and transactions.
-* Property domains and ranges.
-* Inverse properties and transitive relationships.
-* Functional properties and property chains.
-
-3. Data Properties
-
-* Representation of numerical and textual attributes.
-* Functional data properties.
-* Datatypes such as xsd:string, xsd:integer, and xsd:decimal.
-
-4. Logical Restrictions and Business Rules
-
-* Existential and universal restrictions.
-* Minimum, maximum, and exact cardinality constraints.
-* Data value restrictions.
-* Defined classes using equivalent class expressions.
-* Closure axioms to implement closed-world-like constraints in selected cases.
-
-5. Automated Reasoning
-
-The HermiT reasoner is used to:
-
-* Classify the ontology.
-* Infer implicit class memberships.
-* Detect logical inconsistencies.
-* Validate business rules and constraints.
-
-6. Individuals and DL Queries
-
-The ontology includes 26 individuals representing banks, customers, accounts, currencies, loans, and transactions.
-
-DL Queries are used to retrieve individuals based on logical conditions and relationships.
-
-Example Scenarios
-
-The project includes several reasoning and validation scenarios:
-
-* Identifying premium customers based on account balances.
-* Classifying customers according to their risk levels.
-* Inferring secured and unsecured loans.
-* Detecting inconsistencies caused by functional properties.
-* Understanding the Open World Assumption and the absence of the Unique Name Assumption in OWL.
-* Validating business constraints involving customers and loans.
-
-Project Structure
-
-bank-ontology-protege/
-│
+```text
+bank-ontology-protege-/
 ├── BankOntology.owl
 ├── README.md
 └── .gitignore
+```
 
-How to Run
+## Open the ontology
 
-1. Install Protégé.
-2. Clone this repository:
+1. Install [Protégé](https://protege.stanford.edu/) and the HermiT reasoner
+   plugin, if it is not included.
+2. Clone the repository:
 
-git clone https://github.com/YOUR_USERNAME/bank-ontology-protege.git
+   ```bash
+   git clone https://github.com/Chen729689OUGK/bank-ontology-protege-.git
+   cd bank-ontology-protege-
+   ```
 
-3. Open Protégé.
-4. Select File → Open.
-5. Open BankOntology.owl.
-6. Activate the HermiT reasoner through Reasoner → HermiT.
-7. Start the reasoner and explore the inferred ontology hierarchy.
+3. In Protégé, select **File → Open** and choose `BankOntology.owl`.
+4. Under **Reasoner**, select **HermiT**, then start the reasoner.
+5. Inspect the inferred class hierarchy and run DL Queries to test the ontology.
 
-Learning Outcomes
+## Author
 
-Through this project, I gained practical experience in:
+**Jadeen Alabi**
 
-* Knowledge representation and ontology engineering.
-* Semantic Web technologies and OWL 2.
-* Description Logic and logical restrictions.
-* Automated reasoning and consistency checking.
-* Modeling complex relationships in a banking domain.
+Engineering student in Big Data Analytics, Université Euromed de Fès
 
-Author
-
-Jadeen Alabi
-
-Engineering student in Big Data Analytics
-Université Euromed de Fès
-
-GitHub Profile
-
-⸻
-
-This project was developed as part of an academic practical session on ontology engineering and Semantic Web technologies.
+This project was developed as part of an academic practical session on ontology
+engineering and Semantic Web technologies.
