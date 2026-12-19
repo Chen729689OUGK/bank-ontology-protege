@@ -66,7 +66,7 @@ bank-ontology-protege-/
 2. Clone the repository:
 
    ```bash
-   git clone https://github.com/Chen729689OUGK/bank-ontology-protege-.git
+   git clone https://github.com/Chen729689OUGK/bank-ontology-protege.git
    cd bank-ontology-protege-
    ```
 
